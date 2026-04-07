@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdiCodeVerse - AI-Powered Developer Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced Premium Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #1e293b 75%, #0f172a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        .gradient-text-premium {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        .hero-gradient-bg {
+            background: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom left, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+        
+        .premium-button {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .premium-button:hover::before {
+            left: 100%;
+        }
+        
+        .premium-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .delay-1 { animation-delay: 1s; }
+        .delay-2 { animation-delay: 2s; }
+        .delay-3 { animation-delay: 3s; }
+        
+        /* Chatbot Styles */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+        }
+        
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .chat-window.active {
+            display: flex;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-title {
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .chat-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .message.bot {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message.user {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.2));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 8px 12px;
+            color: #94a3b8;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .typing-indicator.active {
+            display: block;
+        }
+        
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 25px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        
+        .chat-input:focus {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .chat-input::placeholder {
+            color: #64748b;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .chat-window {
+                width: 90vw;
+                height: 70vh;
+                right: 5vw;
+                bottom: 20px;
+            }
+            
+            .chat-button {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-white min-h-screen">
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-card-dark transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 group cursor-pointer">
+                    <img src="logo.png" alt="AdiCodeVerse Logo" class="w-10 h-10 rounded-lg transform transition-all duration-300 group-hover:rotate-12">
+                    <span class="text-xl font-bold gradient-text-premium">AdiCodeVerse</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        Features
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#how-it-works" class="text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        How It Works
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <button class="premium-button px-6 py-2.5 rounded-xl text-white font-semibold flex items-center space-x-2">
+                        <span>Sign Up</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <button class="px-6 py-2.5 rounded-xl border border-blue-500/50 text-blue-400 font-semibold hover:bg-blue-500/10 transition-all duration-300">
+                        Login
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-3 rounded-xl hover:bg-white/10 transition-all duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 pt-4 border-t border-white/10">
+                <div class="space-y-4">
+                    <a href="#features" class="block text-gray-300 hover:text-white transition-all duration-300">Features</a>
+                    <a href="#how-it-works" class="block text-gray-300 hover:text-white transition-all duration-300">How It Works</a>
+                    <button class="w-full premium-button px-6 py-3 rounded-xl text-white font-semibold">Sign Up</button>
+                    <button class="w-full px-6 py-3 rounded-xl border border-blue-500/50 text-blue-400 font-semibold hover:bg-blue-500/10 transition-all duration-300">Login</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="hero" class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden hero-gradient-bg">
+            <!-- Floating Elements -->
+            <div class="absolute top-20 left-10 w-20 h-20 glass-card rounded-full floating-element delay-1"></div>
+            <div class="absolute top-40 right-20 w-32 h-32 glass-card rounded-full floating-element delay-2"></div>
+            <div class="absolute bottom-20 left-1/4 w-16 h-16 glass-card rounded-full floating-element delay-3"></div>
+            
+            <div class="relative z-10 max-w-6xl mx-auto text-center">
+                <!-- Logo in Hero -->
+                <div class="mb-8">
+                    <img src="logo.png" alt="AdiCodeVerse Logo" class="w-24 h-24 mx-auto rounded-2xl shadow-2xl transform transition-all duration-300 hover:scale-110">
+                </div>
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+                    <span class="gradient-text-premium block mb-2">Code Smarter,</span>
+                    <span class="text-white">Build Together</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+                    The AI-powered developer ecosystem where innovation meets collaboration. 
+                    Build projects, showcase skills, and accelerate your career with cutting-edge technology.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="premium-button px-10 py-4 rounded-2xl text-white text-lg font-bold flex items-center justify-center space-x-3 transform transition-all duration-300 hover:scale-105">
+                        <span>Get Started Free</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <button class="px-10 py-4 rounded-2xl border-2 border-blue-500/50 text-blue-400 text-lg font-bold hover:bg-blue-500/10 transition-all duration-300 flex items-center space-x-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Watch Demo</span>
+                    </button>
+                </div>
+                
+                <!-- Trust Indicators -->
+                <div class="mt-16 flex flex-wrap justify-center items-center gap-8 text-gray-400">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>No credit card required</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
+                        </svg>
+                        <span>10,000+ developers</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 00.333 4.68c-.392-.651-.416-1.423-.077-2.28L3.11 2.397A1 1 0 014 1.782L5.438 4.4a1 1 0 00.562.56v6.01c0 .598.074 1.193.218 1.754.116.452.326.896.621 1.28.07.207.13.156.467.156.819 0 .306-.044.625-.123.964-.077.345-.232.634-.418.858-.283.448-.599.771-.944 1.116-.36.359-.76.676-1.193.96-.699.345-1.558.54-2.502.54-1.933 0-3.59-.845-4.393-2.089z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>AI-powered</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-black mb-6">
+                        <span class="gradient-text-premium">Powerful Features</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+                        Everything you need to accelerate your development journey with cutting-edge AI technology
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl">
+                        <div class="w-16 h-16 premium-button rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">AI-Powered Development</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Smart code suggestions, automated refactoring, and intelligent project guidance powered by advanced AI algorithms
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl">
+                        <div class="w-16 h-16 premium-button rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Collaborative Hub</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Real-time code collaboration, version control integration, and team management tools
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl">
+                        <div class="w-16 h-16 premium-button rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Skill Tracking</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Monitor your progress, earn certifications, and showcase expertise to potential employers
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 4 -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl">
+                        <div class="w-16 h-16 premium-button rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Secure Marketplace</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Freelance opportunities with secure payments, verified clients, and AI-matched projects
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Features Section -->
+        <section id="ai-features" class="py-24 px-6 relative">
+            <div class="absolute inset-0 hero-gradient-bg opacity-50"></div>
+            <div class="relative z-10 max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl md:text-6xl font-black mb-6">
+                        <span class="gradient-text-premium">AI-Powered Features</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
+                        Experience the future of development with our intelligent AI assistants
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- AI Code Assistant -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl text-center">
+                        <div class="w-20 h-20 premium-button rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.322.897m-4.042.042L7.636 7.636m0 0l-.322.897M12 21l-4.042-4.042m0 0L7.636 16.364m0 0l-.322-.897M12 12l-4.042-4.042m0 0L7.636 7.636m0 0L16.364 7.636M12 12l4.042 4.042"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">AI Code Assistant</h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Get intelligent code completion, syntax suggestions, and real-time error detection powered by advanced machine learning
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-medium">Auto-complete</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-medium">Syntax Help</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-medium">Smart Refactor</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Smart Recommendations -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl text-center">
+                        <div class="w-20 h-20 premium-button rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.322.897m-4.042.042L7.636 7.636m0 0l-.322.897M12 21l-4.042-4.042m0 0L7.636 16.364m0 0l-.322-.897M12 12l-4.042-4.042m0 0L7.636 7.636m0 0L16.364 7.636M12 12l4.042 4.042"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Smart Recommendations</h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Receive personalized library suggestions, best practices, and optimization tips based on your coding patterns
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium">Library Picks</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium">Best Practices</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium">Performance Tips</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Debugging Help -->
+                    <div class="glass-card rounded-2xl p-8 group hover:scale-105 transition-all duration-500 hover:shadow-2xl text-center">
+                        <div class="w-20 h-20 premium-button rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:rotate-12 transition-all duration-300">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-2-2m0 0l4-4m4 4l2 2m-2-2h-8"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Debugging Help</h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            AI-powered bug detection, error explanation, and automated fixes with detailed debugging insights
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">Bug Detection</span>
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">Error Analysis</span>
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">Auto-fixes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Feature Stats -->
+                <div class="mt-16 text-center">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="glass-card-dark rounded-xl p-6">
+                            <div class="text-3xl font-bold gradient-text-premium mb-2">95%</div>
+                            <div class="text-gray-400 text-sm">Code Accuracy</div>
+                        </div>
+                        <div class="glass-card-dark rounded-xl p-6">
+                            <div class="text-3xl font-bold gradient-text-premium mb-2">3x</div>
+                            <div class="text-gray-400 text-sm">Faster Development</div>
+                        </div>
+                        <div class="glass-card-dark rounded-xl p-6">
+                            <div class="text-3xl font-bold gradient-text-premium mb-2">24/7</div>
+                            <div class="text-gray-400 text-sm">AI Assistance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-20 px-4 bg-slate-800/30">
+            <div class="container mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">
+                        <span class="gradient-text">How It Works</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                        Get started in three simple steps
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 gradient-button rounded-full flex items-center justify-center text-lg font-bold">
+                                01
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Create Your Profile</h3>
+                                <p class="text-gray-300">Sign up and build your developer profile with skills and portfolio</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="relative">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 gradient-button rounded-full flex items-center justify-center text-lg font-bold">
+                                02
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Join or Start Projects</h3>
+                                <p class="text-gray-300">Collaborate on existing projects or start your own</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="relative">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 gradient-button rounded-full flex items-center justify-center text-lg font-bold">
+                                03
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Showcase & Earn</h3>
+                                <p class="text-gray-300">Display your work and find freelance opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="cta" class="py-24 px-6 relative overflow-hidden">
+            <div class="absolute inset-0 hero-gradient-bg"></div>
+            <div class="relative z-10 max-w-5xl mx-auto">
+                <div class="glass-card-dark rounded-3xl p-16 text-center border border-blue-500/30">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">
+                        Ready to Transform Your <span class="gradient-text-premium">Development Journey</span>?
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+                        Join thousands of developers already building the future with AdiCodeVerse's AI-powered ecosystem
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                        <button class="premium-button px-12 py-4 rounded-2xl text-white text-lg font-bold flex items-center space-x-3 transform transition-all duration-300 hover:scale-105">
+                            <span>Start Building Now</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                        <button class="px-12 py-4 rounded-2xl border-2 border-blue-500/50 text-blue-400 text-lg font-bold hover:bg-blue-500/10 transition-all duration-300 flex items-center space-x-3">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                            <span>Schedule Demo</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Social Proof -->
+                    <div class="mt-12 flex flex-wrap justify-center items-center gap-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text-premium">50K+</div>
+                            <div class="text-gray-400 text-sm">Active Developers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text-premium">1M+</div>
+                            <div class="text-gray-400 text-sm">Lines of Code</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text-premium">99.9%</div>
+                            <div class="text-gray-400 text-sm">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card-dark border-t border-blue-500/20 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 premium-button rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-white">AdiCodeVerse</span>
+                    </div>
+                    <p class="text-gray-400">
+                        The AI-powered platform for modern developers
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369 1.343-.82 1.894-.646 2.348-.498.326-.098.682-.266.682-.583 0-.336-.014-.76-.014-1.191 0-2.783.805-3.369 1.345-.461.809-1.348 1.894-.647.346-.099.682-.267.682-.584 0-.336-.014-.76-.014-1.191z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 00-2.122-2.136 4.958 4.958 0 00-2.122 2.136c1.858-.263 3.5-.263 4.85 0l.024-1.735c-1.35-.025-2.925-.05-4.575-.05-3.9 0-6.925 1.125-8.625 3.375a11.58 11.58 0 00-1.5 7.35c1.5 2.25 4.725 3.375 8.625 3.375 1.65 0 3.225-.025 4.575-.05l-.024-1.735z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 6.645v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 AdiCodeVerse. All rights reserved. Built with ❤️ and AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot UI -->
+    <div class="chat-button" id="chatButton">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+        </svg>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-title">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.322.897m-4.042.042L7.636 7.636m0 0l-.322.897M12 21l-4.042-4.042m0 0L7.636 16.364m0 0l-.322-.897M12 12l-4.042-4.042m0 0L7.636 7.636m0 0L16.364 7.636M12 12l4.042 4.042"></path>
+                </svg>
+                AI Assistant
+            </div>
+            <div class="chat-close" id="chatClose">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                👋 Hi! I'm your AI coding assistant. How can I help you today?
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            AI is typing...
+        </div>
+        
+        <div class="chat-input-container">
+            <input 
+                type="text" 
+                class="chat-input" 
+                id="chatInput"
+                placeholder="Ask me anything about coding..."
+                maxlength="500"
+            >
+        </div>
+    </div>
+
+    <!-- Enhanced JavaScript -->
+    <script>
+        // Chatbot functionality
+        const chatButton = document.getElementById('chatButton');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        // Toggle chat window
+        chatButton.addEventListener('click', () => {
+            chatWindow.classList.add('active');
+            chatInput.focus();
+        });
+        
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+        
+        // Simple AI responses
+        const aiResponses = [
+            "I can help you with code completion, debugging, and optimization!",
+            "Try asking me about React hooks or Python best practices.",
+            "I can assist with HTML, CSS, JavaScript, and many frameworks!",
+            "Have questions about algorithms or data structures? I'm here to help!",
+            "I can provide code examples and explain concepts step by step."
+        ];
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+            
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            
+            // Simulate AI response
+            setTimeout(() => {
+                typingIndicator.classList.remove('active');
+                const response = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Handle enter key
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Add smooth scroll behavior for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all feature cards and sections
+        document.querySelectorAll('.glass-card, section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Add parallax effect to floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-element');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+        
+        // Add typing effect to hero title (optional enhancement)
+        const heroTitle = document.querySelector('.gradient-text-premium');
+        if (heroTitle) {
+            heroTitle.style.animation = 'gradientShift 3s ease-in-out infinite';
+        }
+    </script>
+</body>
+</html>
